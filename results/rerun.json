@@ -1,0 +1,42 @@
+{
+ "label": "clean rerun",
+ "environment": "existing locked venv (environment/uv.lock), no rebuild; PYTHONDONTWRITEBYTECODE=1, python -B, scripts/__pycache__ and src/__pycache__ removed before the run",
+ "commands": [
+  "cd toolkit && python3 -m prt heavy -- env PYTHONDONTWRITEBYTECODE=1 <pkg>/environment/.venv/bin/python -B <pkg>/scripts/rerun_clean.py"
+ ],
+ "methods": [
+  "hybrid",
+  "direct (control)"
+ ],
+ "runs_compared": "80 of 80",
+ "compared": [
+  "results/extension/runs.jsonl[*].protocol",
+  "results/extension/runs.jsonl[*].n",
+  "results/extension/runs.jsonl[*].t",
+  "results/extension/runs.jsonl[*].k",
+  "results/extension/runs.jsonl[*].seed",
+  "results/extension/runs.jsonl[*].rounds",
+  "results/extension/runs.jsonl[*].accepted_by_round",
+  "results/extension/analysis.json#/mean_ratio",
+  "results/extension/analysis.json#/sd_ratio",
+  "results/extension/analysis.json#/n_pairs",
+  "results/extension/analysis.json#/diff_hi_minus_lo",
+  "results/extension/analysis.json#/ci95",
+  "results/extension/analysis.json#/verdict",
+  "results/extension/analysis.json#/mechanism_early_fraction_direct",
+  "results/extension/analysis.json#/unfinished_pairs"
+ ],
+ "excluded_fields": [
+  "runs.jsonl[*].seconds (wall-clock timing)"
+ ],
+ "tolerances": {
+  "all compared fields": "exact (PROTOCOL.md Rerun tolerance)"
+ },
+ "outputs": [
+  "results/rerun/runs.jsonl",
+  "results/rerun/analysis.json"
+ ],
+ "seconds": 3.8,
+ "matched": true,
+ "differences": []
+}

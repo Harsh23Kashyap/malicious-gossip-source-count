@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/gossip-run-k11-seed2001.json"
+exit 0
+ACCEPT case k=11 seed=2001 ratio 0.51
+

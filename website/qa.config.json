@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["malicious-gossip-viewer"],
+  "steps": [
+    {"name": "choose k = 44", "actions": [{"select": ["#k", "44"]}], "expect": [{"text": ["#case-title", "k = 44"]}]},
+    {"name": "choose another seed", "actions": [{"select": ["#seed", "2005"]}], "expect": [{"text": ["#case-title", "seed 2005"]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

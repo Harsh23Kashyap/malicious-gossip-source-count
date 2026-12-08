@@ -1,0 +1,4 @@
+{"step": "run_extension", "event": "start", "at": "2026-12-06T02:24:27+0530"}
+{"step": "run_extension", "event": "end", "at": "2026-12-06T02:24:31+0530", "returncode": 0, "seconds": 3.718}
+{"step": "analyze", "event": "start", "at": "2026-12-06T02:24:31+0530"}
+{"step": "analyze", "event": "end", "at": "2026-12-06T02:24:31+0530", "returncode": 0, "seconds": 0.048}

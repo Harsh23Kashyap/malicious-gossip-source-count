@@ -1,0 +1,195 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/runs.jsonl": "df15df0ecdfbe738bf79f0d8c6235db41986bc917b2de2509c83cdec2b9461b8",
+  "results/extension/analysis.json": "6169bb233f1e0f4cbf4b58c817f117401cd34338e445dba96d8856dd5246e7cf",
+  "results/freeze.json": "a7a342ef6ab9c93163aec57554676a17a8163bfe4a82bc0b6f8e23b4e327bc68"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "seal hashes in results/freeze.json match the files",
+   "ok": true,
+   "detail": "8 of 8 match"
+  },
+  {
+   "name": "row count is 80 (2 k x 20 seeds x 2 protocols)",
+   "ok": true,
+   "detail": "80 rows"
+  },
+  {
+   "name": "cohort membership matches PROTOCOL.md",
+   "ok": true,
+   "detail": "0 keys differ"
+  },
+  {
+   "name": "row order matches the runner's fixed loop order (k, seed, protocol)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n = 100 and t = 10 on every row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "trace identities: len = rounds + 1, starts at k, nondecreasing, first reaches 90 at the last round",
+   "ok": true,
+   "detail": "0 of 80 rows fail"
+  },
+  {
+   "name": "mean ratio k = 11",
+   "ok": true,
+   "detail": "0.493797 vs 0.493797"
+  },
+  {
+   "name": "sd ratio k = 11",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pairs k = 11 is 20",
+   "ok": true,
+   "detail": "20"
+  },
+  {
+   "name": "mechanism early share k = 11",
+   "ok": true,
+   "detail": "0.940376"
+  },
+  {
+   "name": "mean ratio k = 44",
+   "ok": true,
+   "detail": "0.669751 vs 0.669751"
+  },
+  {
+   "name": "sd ratio k = 44",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pairs k = 44 is 20",
+   "ok": true,
+   "detail": "20"
+  },
+  {
+   "name": "mechanism early share k = 44",
+   "ok": true,
+   "detail": "0.502580"
+  },
+  {
+   "name": "primary endpoint (difference k = 44 minus k = 11)",
+   "ok": true,
+   "detail": "0.175954 vs 0.175954"
+  },
+  {
+   "name": "95% interval",
+   "ok": true,
+   "detail": "[0.152711, 0.199196]"
+  },
+  {
+   "name": "verdict matches the protocol rule",
+   "ok": true,
+   "detail": "supported"
+  },
+  {
+   "name": "unfinished pairs",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "mechanism direction (share lower at k = 44)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "stated secondary direct k = 11: mean 149.3, sd 12.7",
+   "ok": true,
+   "detail": "149.35, 12.75, n 20"
+  },
+  {
+   "name": "stated secondary hybrid k = 11: mean 73.5, sd 5.3",
+   "ok": true,
+   "detail": "73.50, 5.34, n 20"
+  },
+  {
+   "name": "stated secondary direct k = 44: mean 33.0, sd 1.9",
+   "ok": true,
+   "detail": "33.00, 1.86, n 20"
+  },
+  {
+   "name": "stated secondary hybrid k = 44: mean 22.1, sd 0.9",
+   "ok": true,
+   "detail": "22.05, 0.94, n 20"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "swap two rows (reorder)",
+   "rejected": true
+  },
+  {
+   "name": "swap rounds between two runs (reorder scores)",
+   "rejected": true
+  },
+  {
+   "name": "one run's rounds plus 1 with a consistent trace (score change)",
+   "rejected": true
+  },
+  {
+   "name": "primary endpoint in analysis.json plus 0.001 (score change)",
+   "rejected": true
+  },
+  {
+   "name": "drop the last seed pair (membership change)",
+   "rejected": true
+  },
+  {
+   "name": "relabel the last seed as 2021 (membership change)",
+   "rejected": true
+  },
+  {
+   "name": "swap direct and hybrid labels on one seed (label flip)",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.17595365256583895,
+  "ci95": [
+   0.15271099389091508,
+   0.1991963112407628
+  ],
+  "verdict": "supported",
+  "mean_ratio": {
+   "11": 0.4937972919224157,
+   "44": 0.6697509444882547
+  },
+  "mechanism_early_fraction_direct": {
+   "11": 0.9403756806597519,
+   "44": 0.5025799897182724
+  },
+  "secondary_rounds": {
+   "direct_k11": {
+    "mean": 149.35,
+    "sd": 12.745587471748802,
+    "n": 20
+   },
+   "direct_k44": {
+    "mean": 33.0,
+    "sd": 1.8637822325921867,
+    "n": 20
+   },
+   "hybrid_k11": {
+    "mean": 73.5,
+    "sd": 5.336073857296797,
+    "n": 20
+   },
+   "hybrid_k44": {
+    "mean": 22.05,
+    "sd": 0.9445132413883326,
+    "n": 20
+   }
+  },
+  "hybrid_below_direct_pairs": "40 of 40"
+ }
+}

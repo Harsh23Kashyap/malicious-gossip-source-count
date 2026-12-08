@@ -1,0 +1,59 @@
+{
+ "paper": {
+  "title": "Tolerating malicious gossip",
+  "version": "Distributed Computing 16(1):49-68, 2003, DOI 10.1007/s00446-002-0082-4 (author copy)",
+  "url": "https://www.cs.cornell.edu/fbs/publications/gossipPaths.pdf",
+  "pdf_sha256": "0bb1fe123f726a78ef04d091aa84ed4b9da397eb8e7be022f938f8cabfbfc983"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Model and definitions",
+  "3 Path verification (3.1 Direct Diffusion, 3.2 Youngest Diffusion, 3.3 Hybrid Diffusion)",
+  "4.1 Estimating the performance of Simple Sampling",
+  "4.3 Fault tolerance of Bundle Sampling",
+  "4.4 Choosing constants",
+  "5.1 Host load and message size",
+  "5.2 Diffusion time",
+  "5.3 Computation time",
+  "5.4 Distribution of multiple updates",
+  "6 Related work and open problems (through Fig. 11)"
+ ],
+ "pages_total": 20,
+ "pages_read": 12,
+ "pages_skimmed": 8,
+ "pages_read_list": "PDF pages 1-6 and 8-13 (journal pages 49-54, 56-61)",
+ "pages_skimmed_list": "PDF page 7 (journal 55, 4.2 Bundle Sampling definitions, read in part) and PDF pages 14-20 (rest of Sect. 6, references, Appendices A to C)",
+ "figures_total": 13,
+ "figures_inspected": [
+  "Fig. 4 (image)",
+  "Fig. 5 (image)",
+  "Fig. 6 (image)",
+  "Fig. 7 (image)",
+  "Fig. 8 (image)",
+  "Fig. 11 (text table)"
+ ],
+ "code": {
+  "repo": "none released",
+  "commit": "",
+  "license": "",
+  "files_read": []
+ },
+ "excluded": [
+  {
+   "path": "Appendix B.2 worst-case proof",
+   "reason": "express depth; the worst-case adversary is taken from the statement in Sect. 5.2"
+  },
+  {
+   "path": "Figs. 1, 2, 3, 9, 10, 12, 13",
+   "reason": "not part of the reproduced Fig. 5 result; captions read only"
+  }
+ ],
+ "open_questions": [
+  "Number of source hosts k used in the Figs. 5 to 7 simulations is not stated in Sect. 5.2; Sect. 4.4 analysis uses k = t + 1 uncorrupted plus t corrupted acting as sources.",
+  "S for the runs without Bundle Sampling in Fig. 5 is not stated; Fig. 6 states S = 2t + 1 and SA = 3.",
+  "How rejected over-long gossip paths (Sect. 5.1) were bounded in the simulator is not stated.",
+  "Whether one gossip partner per host per round is drawn with or without excluding the host itself is not stated."
+ ]
+}

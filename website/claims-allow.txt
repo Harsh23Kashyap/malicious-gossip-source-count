@@ -1,0 +1,5 @@
+# Structural numbers in static page text, not results
+# publication year of the paper
+2003
+# the "t + 1" disjoint-path rule
+1

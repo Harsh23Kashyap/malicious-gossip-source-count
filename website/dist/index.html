@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Source count and Hybrid Diffusion: a study of Tolerating malicious gossip</title>
+  <meta name="description" content="A reimplementation of Direct and Hybrid Diffusion from Minsky and Schneider, with one extension on the number of uncorrupted source hosts.">
+  <script type="module" crossorigin src="/malicious-gossip-source-count/assets/main-DO60SDmb.js"></script>
+  <link rel="stylesheet" crossorigin href="/malicious-gossip-source-count/assets/main-BsVgRn8F.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <header class="lead">
+        <p class="kicker">Independent study of Minsky and Schneider, Distributed Computing, 2003</p>
+        <h1>Does Hybrid Diffusion's lead over Direct Diffusion depend on how many hosts start with the update?</h1>
+        <p class="measure">The paper reports that Hybrid Diffusion spreads an update in about one third of Direct Diffusion's rounds, but does not say how many uncorrupted hosts start as sources. We rebuilt both protocols from the paper's pseudocode and ran them with two source counts.</p>
+        <dl class="pair-list headline">
+          <div><dt>Finding, our extension at n = 100, t = 10</dt><dd data-claim="C1"></dd></div>
+          <div><dt>Control, Direct Diffusion in the same runs</dt><dd data-claim="C3"></dd></div>
+          <div><dt>One saved run</dt><dd id="saved-example"></dd></div>
+        </dl>
+        <p><a class="button" href="#viewer">Open the run viewer</a></p>
+      </header>
+
+      <section aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper: spreading an update when some hosts lie</h2>
+        <div class="measure">
+          <p>Minsky and Schneider study gossip, where each host talks to one random partner per round, in a network where up to t hosts are corrupted and spread a false update. Signatures are not assumed. Instead, every report carries the path of hosts it passed through, and a host accepts an update only once it holds reports along t + 1 paths that share no host. The t liars cannot cover that many disjoint paths, so a false update is never accepted.</p>
+          <p>Direct Diffusion accepts only reports heard straight from a source, which is safe but slow until about half the hosts know the update. Youngest Diffusion keeps the freshest report from each partner. Hybrid Diffusion runs both side by side with the same partner and accepts when either kind of report, or a mix, gives enough disjoint paths. The paper's simulations put Hybrid at about one third of Direct's rounds at n = 100.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="repro-h">
+        <h2 id="repro-h">What we reproduced: our development baseline at n = 100, t = 10</h2>
+        <div class="measure">
+          <p>No code was released, so the simulator is our own. Direct and Hybrid landed inside the tolerances we fixed before running; Youngest did not.</p>
+          <ul class="claims">
+            <li data-claim="C10"></li>
+            <li data-claim="C8"></li>
+          </ul>
+          <p class="muted">The paper gives the number of stored samples S only for a later figure, so its Fig. 5 runs most likely used a larger S than we did. We did not tune S to match, and Youngest is left out of our claims.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="ext-h">
+        <h2 id="ext-h">Our extension: k = 11 against k = 44 uncorrupted sources, n = 100, t = 10</h2>
+        <div class="measure">
+          <p>We sealed the plan before running: the Hybrid / Direct ratio should be higher with more sources, because more sources shorten Direct's slow phase and leave Hybrid less to gain.</p>
+          <ul class="claims">
+            <li data-claim="C1"></li>
+            <li data-claim="C2"></li>
+            <li data-claim="C4"></li>
+            <li data-claim="C5"></li>
+          </ul>
+          <p class="muted">The ratio the paper reports therefore depends on a value it does not state. We tested two values of k only, so this shows the direction, not the shape of the dependence.</p>
+        </div>
+      </section>
+
+      <section id="viewer" aria-labelledby="viewer-h" tabindex="-1">
+        <h2 id="viewer-h">Run viewer: one seed pair from the sealed extension</h2>
+        <p class="measure">Pick a source count and a seed. Both protocols ran on that seed with the same hosts and the same corrupted hosts. The chart counts how many of the 90 uncorrupted hosts had accepted the true update after each round.</p>
+        <div class="controls">
+          <label>Uncorrupted sources k <select id="k"></select></label>
+          <label>Seed <select id="seed"></select></label>
+        </div>
+        <h3 id="case-title"></h3>
+        <dl class="pair-list" id="case-facts"></dl>
+        <figure class="chart">
+          <svg id="chart" role="img" aria-labelledby="chart-desc" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet"></svg>
+          <figcaption id="chart-desc"></figcaption>
+        </figure>
+        <div class="controls">
+          <button id="play" type="button">Replay round by round</button>
+          <button id="pause" type="button">Pause</button>
+          <button id="reset" type="button">Show full run</button>
+          <span id="playstate" role="status" aria-live="polite">paused</span>
+        </div>
+        <p><button id="export" class="button" type="button">Download this run with provenance</button></p>
+        <p class="muted">The download is JSON with the data hash and claim ids. <code>python3 website/tools/check_export.py &lt;file&gt;</code> accepts it only if every value matches the published data.</p>
+      </section>
+
+      <section aria-labelledby="more-h">
+        <h2 id="more-h">Methods, evidence and sources</h2>
+        <details>
+          <summary>Methods and limits</summary>
+          <div class="measure">
+            <p>Our own Python simulator, standard library only. One partner per host per round, chosen uniformly; partner state read from the start of the round; S = 21 samples for Hybrid's youngest part; satisfying sets found by exact backtracking. Corrupted hosts act as sources of a false update, the worst case the paper simulates.</p>
+            <p data-claim="C9"></p>
+            <p>The values of k, S and partner sampling are our choices where the paper is silent; other reasonable choices could give different ratios. Fig. 5 values are read by eye off a printed plot and are approximate. No k between the two tested values and no larger network were run.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Evidence and checks</summary>
+          <ul class="claims measure">
+            <li data-claim="C6"></li>
+            <li data-claim="C7"></li>
+          </ul>
+          <p class="muted measure">The validator was written separately from the simulator and imports none of its code. Data hash of the published results: <code id="sha"></code></p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul class="measure">
+            <li>Minsky, Y. M. and Schneider, F. B. Tolerating malicious gossip. Distributed Computing, 2003. Author copy at <a href="https://www.cs.cornell.edu/fbs/publications/gossipPaths.pdf">cs.cornell.edu</a>. Copyright Springer-Verlag; no text or figures are reproduced here.</li>
+            <li>Design review used the Unslop signs list by Damir Sokolovsky, under the Creative Commons Attribution license.</li>
+            <li>All hosts, faults and runs are synthetic, generated by our simulator.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer id="foot" hidden>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Tolerating malicious gossip" by Yaron M. Minsky and Fred B. Schneider; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/malicious-gossip-source-count">Source and supplied research evidence</a></p></body>
+</html>
